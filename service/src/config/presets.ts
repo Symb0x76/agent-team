@@ -245,8 +245,8 @@ export const MODEL_OPTIONS: ModelOption[] = [
     effortLevels: ["low", "medium", "high", "xhigh"],
   },
   {
-    id: "agy/gemini-4-helium",
-    label: "Gemini 4 Helium",
+    id: "agy/gemini-helium",
+    label: "Gemini Helium",
     backend: "agy",
     defaultEffort: "high",
     effortLevels: ["low", "medium", "high", "xhigh"],
