@@ -251,6 +251,18 @@ export const MODEL_OPTIONS: ModelOption[] = [
     defaultEffort: "high",
     effortLevels: ["low", "medium", "high", "xhigh"],
   },
+  {
+    id: "agy/gemini-pro-orchestrator-neon",
+    label: "Orchestrator (Neon)",
+    backend: "agy",
+    effortLevels: [],
+  },
+  {
+    id: "agy/gemini-pro-orchestrator",
+    label: "Orchestrator (Carbon)",
+    backend: "agy",
+    effortLevels: [],
+  },
 ];
 
 export const LEGACY_MODELS: ModelOption[] = [

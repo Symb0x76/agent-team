@@ -144,6 +144,8 @@ describe("the model list", () => {
       "agy/gemini-4-neon",
       "agy/gemini-4-hydrogen",
       "agy/gemini-helium",
+      "agy/gemini-pro-orchestrator-neon",
+      "agy/gemini-pro-orchestrator",
     ]);
     expect(backendForModel("agy/gemini-4-carbon")).toBe("agy");
     expect(backendForModel("agy/gemini-5")).toBe("agy");
@@ -169,6 +171,10 @@ describe("the model list", () => {
       "high",
       "xhigh",
     ]);
+    expect(effortLevelsForModel("agy/gemini-pro-orchestrator-neon")).toEqual([]);
+    expect(effortLevelsForModel("agy/gemini-pro-orchestrator")).toEqual([]);
+    expect(defaultEffortForModel("agy/gemini-pro-orchestrator-neon")).toBeNull();
+    expect(defaultEffortForModel("agy/gemini-pro-orchestrator")).toBeNull();
     // One the list lacks: which levels it takes, only agy's own list knows.
     expect(effortLevelsForModel("agy/gemini-5")).toEqual([]);
     expect(supportsFastMode("agy/gemini-4-carbon")).toBe(false);
