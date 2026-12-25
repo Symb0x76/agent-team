@@ -66,9 +66,9 @@ export function decodeMediaPath(src: string): string | null {
   const pathPart = clean.replace(/[?#].*$/, "");
   if (!pathPart) return null;
   try {
-    return decodeURI(pathPart);
+    return decodeURI(pathPart).replace(/^\/([a-z]:[\\/])/i, "$1");
   } catch {
-    return pathPart;
+    return pathPart.replace(/^\/([a-z]:[\\/])/i, "$1");
   }
 }
 

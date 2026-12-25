@@ -58,6 +58,8 @@ export function linkFileRef(href: string): string | null {
   s = s.replace(/\?[^#]*/, "");
   if (!s || s.startsWith("#")) return null;
   s = s.replace(/#(?!L?\d)[^#]*$/, "");
-  if (/^[a-z][a-z0-9+-]*:(?!\d)/i.test(s)) return null;
+  // Strip the leading slash from file:///D:/... URIs on Windows.
+  s = s.replace(/^\/([a-z]:[\\/])/i, "$1");
+  if (/^[a-z][a-z0-9+-]*:(?!\d)/i.test(s) && !/^[a-z]:[\\/]/i.test(s)) return null;
   return s;
 }

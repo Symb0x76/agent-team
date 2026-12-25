@@ -9,7 +9,7 @@ import {
 } from "../src/panels/FilesPanel";
 import { fileRoots } from "../src/panels/scope";
 import { autoPanelWidth } from "../src/panels/SidePanel";
-import { FileOpenContext, parseFileRef } from "../src/chat/fileRef";
+import { FileOpenContext, linkFileRef, parseFileRef } from "../src/chat/fileRef";
 import { MdBlock } from "../src/chat/markdown";
 import type { Workspace } from "../src/state/useServer";
 
@@ -62,6 +62,16 @@ describe("parseFileRef", () => {
     expect(parseFileRef("src/a.ts#12")).toEqual({ path: "src/a.ts", line: 12 });
     expect(parseFileRef("docs/guide.md#setup")).toEqual({ path: "docs/guide.md" });
     expect(parseFileRef("/api/file")).toEqual({ path: "/api/file" });
+  });
+});
+
+describe("linkFileRef", () => {
+  it("strips the leading slash from Windows file:/// URIs and keeps drive letters", () => {
+    expect(
+      linkFileRef("file:///D:/Workspace/project/MHBuffManagerComponent.h#L12-L20"),
+    ).toBe("D:/Workspace/project/MHBuffManagerComponent.h#L12-L20");
+    expect(linkFileRef("file:///C:/Users/me/my%20file.ts")).toBe("C:/Users/me/my file.ts");
+    expect(linkFileRef("https://example.com/a.ts")).toBeNull();
   });
 });
 

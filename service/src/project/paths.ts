@@ -8,7 +8,8 @@ import { listRepoFiles } from "../repo/file-index";
 // in its repository, absolute ones as they are. Null when it lands outside
 // both, by .. or through a symlink: the board reads and opens nothing else.
 export function resolveProjectPath(input: string, root: string, notesDir: string): string | null {
-  const p = input.trim();
+  let p = input.trim();
+  if (process.platform === "win32") p = p.replace(/^\/([a-z]:[\\/])/i, "$1");
   if (p.length > MAX_PATH) return null;
   const abs = /^notes(\/|$)/.test(p)
     ? path.resolve(notesDir, p.slice("notes".length).replace(/^\/+/, "") || ".")
