@@ -73,10 +73,13 @@ export function forGemini(v: unknown): unknown {
 }
 
 export class PanelMcpSocket {
-  readonly path = path.join(
-    os.tmpdir(),
-    `agent-team-mcp-${process.pid}-${randomBytes(6).toString("hex")}.sock`,
-  );
+  readonly path =
+    process.platform === "win32"
+      ? `\\\\.\\pipe\\agent-team-mcp-${process.pid}-${randomBytes(6).toString("hex")}`
+      : path.join(
+          os.tmpdir(),
+          `agent-team-mcp-${process.pid}-${randomBytes(6).toString("hex")}.sock`,
+        );
   private server = net.createServer((socket) => this.serve(socket));
   private sockets = new Set<net.Socket>();
   private closed = false;
@@ -112,19 +115,23 @@ export class PanelMcpSocket {
         this.server.off("error", onError);
         this.server.off("close", onClose);
         if (this.closed) {
-          try {
-            fs.rmSync(this.path, { force: true });
-          } catch {
-            // already removed
+          if (process.platform !== "win32") {
+            try {
+              fs.rmSync(this.path, { force: true });
+            } catch {
+              // already removed
+            }
           }
           reject(new Error("MCP socket closed while starting"));
           return;
         }
-        try {
-          fs.chmodSync(this.path, 0o600);
-        } catch (e) {
-          reject(e instanceof Error ? e : new Error(String(e)));
-          return;
+        if (process.platform !== "win32") {
+          try {
+            fs.chmodSync(this.path, 0o600);
+          } catch (e) {
+            reject(e instanceof Error ? e : new Error(String(e)));
+            return;
+          }
         }
         resolve();
       });
@@ -139,10 +146,12 @@ export class PanelMcpSocket {
     this.closed = true;
     for (const s of this.sockets) s.destroy();
     this.server.close();
-    try {
-      fs.rmSync(this.path, { force: true });
-    } catch {
-      // not created yet or already removed
+    if (process.platform !== "win32") {
+      try {
+        fs.rmSync(this.path, { force: true });
+      } catch {
+        // not created yet or already removed
+      }
     }
   }
 
